@@ -71,8 +71,10 @@
                                   name="consulta[valor_<?php echo $lista->getId() ?>]" onkeypress='validateX<?php echo $lista->getId() ?>(event)' >
    
                                 <?php  if ($orden->getEstatus() !="Autorizado") {  ?>
+                        <?php if ( $lista->getProductoId()) { ?>
                                  <span style="font-size:10px; display: block">  <?php echo $lista->getProducto()->getCostoProveedor(); ?> </span>
           
+                                <?php } ?>
                                 <?php } ?>
                     </td>    
                   
@@ -87,9 +89,12 @@
             
                <th  style="background-color:#ebedf2">    
                  <input  class="form-control" value="<?php echo $lista->getCostoPromedio(); ?>" data="<?php echo $pid ?>" placeholder="<?php echo $lista->getCostoActual(); ?>"  id="costo_<?php echo $pid ?>" name="costo_<?php echo $pid ?>"  > 
-                 <?php if ( $lista->getProducto()->getExistencia()) { ?> <span style="font-size:10px; display: block"> Existencia  <?php echo $lista->getProducto()->getExistencia(); ?> </span> <?php } ?>
+ <?php if ( $lista->getProductoId()) { ?>               
+  <?php if ( $lista->getProducto()->getExistencia()) { ?> <span style="font-size:10px; display: block"> Existencia  <?php echo $lista->getProducto()->getExistencia(); ?> </span> <?php } ?>
+
                     <span style="font-size:10px; display: block">  Costo Actual <?php echo $lista->getProducto()->getCostoProveedor(); ?> </span>
                </th>
+                 <?php } ?>
            <?php } ?> 
                 <?php } ?> 
                     <td rowspan="2" style="padding-top:45px;">   <a href="<?php echo url_for($modulo . '/eliminaLinea?id=' . $pid) ?>" class="btn btn-sm  btn-danger" > <i class="fa fa-trash"></i>  </a></td>
