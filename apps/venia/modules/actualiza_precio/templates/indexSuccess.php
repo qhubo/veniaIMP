@@ -55,13 +55,35 @@
                       <a href="<?php echo url_for("carga/index?tipo=precio") ?>" class="btn btn-success btn-block btn-sm" data-toggle="modal" data-target="#ajaxmodal"> <li class="fa fa-cloud-download"></li> Importar archivo   </a>
                </div>
         </div>
-        <div class="row" style="padding-top:3px">
+        
+        
+            <div class="row" style="padding-top:3px">
             <div class="col-lg-1"> </div>        
             <label class="col-lg-2 control-label right "><?php echo TipoAparatoQuery::marca(); ?>  </label>
             <div class="col-lg-3 <?php if ($form['marca']->hasError()) echo "has-error" ?>">
                 <?php echo $form['marca'] ?>           
                 <span class="help-block form-error"> 
                     <?php echo $form['marca']->renderError() ?>  
+                </span>
+            </div>
+ 
+                <div class="col-lg-3">
+                               <?php if ($muestrabusqueda) { ?>
+                    <font color="#9eacb4" size="2px">   No Productos Busqueda&nbsp;&nbsp;<strong> <?php echo $totalB ?></strong> </font>
+            <?php } ?>
+                </div>
+     
+            
+             
+            </div>
+    
+        <div class="row" style="padding-top:3px">
+            <div class="col-lg-1"> </div>        
+            <label class="col-lg-2 control-label right ">Producto </label>
+            <div class="col-lg-3 <?php if ($form['nombrebuscar']->hasError()) echo "has-error" ?>">
+                <?php echo $form['nombrebuscar'] ?>           
+                <span class="help-block form-error"> 
+                    <?php echo $form['nombrebuscar']->renderError() ?>  
                 </span>
             </div>
  

@@ -392,7 +392,7 @@ class actualiza_precioActions extends sfActions {
                 $operaciones->filterByModeloId($modelo);
             }
             if ($nombre <> "") {
-                $operaciones->where(" (  codigo_barras like  '%" . $nombre . "%' or campo_busca like  '%" . $nombre . "%' or codigo_sku like  '%" . $nombre . "%')");
+                $operaciones->where(" (  codigo_sku like  '%" . $nombre . "%' or nombre like  '%" . $nombre . "%' or codigo_sku like  '%" . $nombre . "%')");
             }
             $operaciones->orderByCodigoSku();
             $this->productos = $operaciones->find();
